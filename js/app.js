@@ -86,6 +86,14 @@ function initNavbar() {
         `;
     });
 
+    menuHTML += `
+        <li class="nav-item">
+            <a href="${pathPrefix}pages/about.html" class="nav-link ${isCurrentPage('about.html') ? 'active' : ''}">
+                👋 About
+            </a>
+        </li>
+    `;
+
     navMenu.innerHTML = menuHTML;
 
     // Hamburger toggle
