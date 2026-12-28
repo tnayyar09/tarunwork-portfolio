@@ -47,9 +47,7 @@ btn.onclick = async () => {
     msg.textContent = choice.outcome === 'accepted' ? 'Install ho rahi hai...' : 'Dobara try karne ke liye page refresh karein.';
 };
 
-addEventListener('appinstalled', () => {
-    document.body.innerHTML = '<h1>✅ App install ho gayi</h1><p>Yeh tab band karein aur home screen se CreativeHub kholein.</p>';
-});
+addEventListener('appinstalled', () => location.replace('https://tnayyar09.github.io/thankyou/'));
 
 setTimeout(() => {
     if (!ask && msg.textContent === 'Thoda rukiye...') msg.textContent = 'Button active nahi hua? Link Chrome mein kholein, ya menu ⋮ se "Install app" dabayein. App pehle se install ho to home screen se kholein.';
