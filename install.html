@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install CreativeHub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#111827">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111827;color:#fff;font-family:sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:110px;border-radius:24px}
+button{font-size:20px;padding:16px 40px;border:0;border-radius:40px;background:#fff;color:#111827;font-weight:bold}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<img src="icons/icon-192.png" alt="CreativeHub">
+<h1>CreativeHub</h1>
+<button id="btn" disabled>Install App</button>
+<p id="msg">Thoda rukiye...</p>
+<script>
+const btn = document.getElementById('btn'), msg = document.getElementById('msg');
+let ask = null;
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('index.html');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    btn.hidden = true;
+    msg.textContent = 'Safari mein Share button dabayein, phir "Add to Home Screen".';
+}
+addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    ask = e;
+    btn.disabled = false;
+    msg.textContent = 'Button dabayein';
+});
+btn.onclick = async () => {
+    if (!ask) return;
+    ask.prompt();
+    const choice = await ask.userChoice;
+    ask = null;
+    btn.disabled = true;
+    msg.textContent = choice.outcome === 'accepted' ? 'Install ho rahi hai. Home screen se kholein.' : 'Dobara try karne ke liye page refresh karein.';
+};
+setTimeout(() => {
+    if (!ask && msg.textContent === 'Thoda rukiye...') msg.textContent = 'Button active nahi hua? Link Chrome mein kholein, ya menu ⋮ se "Install app" dabayein. App pehle se install ho to home screen se kholein.';
+}, 8000);
+</script>
+</body>
+</html>
