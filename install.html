@@ -22,26 +22,35 @@ button:disabled{opacity:.5}
 <script>
 const btn = document.getElementById('btn'), msg = document.getElementById('msg');
 let ask = null;
+
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('index.html');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
 if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
     btn.hidden = true;
     msg.textContent = 'Safari mein Share button dabayein, phir "Add to Home Screen".';
 }
+
 addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     ask = e;
     btn.disabled = false;
     msg.textContent = 'Button dabayein';
 });
+
 btn.onclick = async () => {
     if (!ask) return;
     ask.prompt();
     const choice = await ask.userChoice;
     ask = null;
     btn.disabled = true;
-    msg.textContent = choice.outcome === 'accepted' ? 'Install ho rahi hai. Home screen se kholein.' : 'Dobara try karne ke liye page refresh karein.';
+    msg.textContent = choice.outcome === 'accepted' ? 'Install ho rahi hai...' : 'Dobara try karne ke liye page refresh karein.';
 };
+
+addEventListener('appinstalled', () => {
+    document.body.innerHTML = '<h1>✅ App install ho gayi</h1><p>Yeh tab band karein aur home screen se CreativeHub kholein.</p>';
+});
+
 setTimeout(() => {
     if (!ask && msg.textContent === 'Thoda rukiye...') msg.textContent = 'Button active nahi hua? Link Chrome mein kholein, ya menu ⋮ se "Install app" dabayein. App pehle se install ho to home screen se kholein.';
 }, 8000);
